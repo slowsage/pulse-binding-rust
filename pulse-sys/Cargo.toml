@@ -37,6 +37,15 @@ pa_v12 = ["pa_v8"]
 pa_v8  = ["pa_v6"]
 pa_v6  = []
 
+# Declares the libpulse pkg-config requirement so it is exposed via
+# `cargo metadata`, allowing the system package providing it to be discovered
+# without building. The build script still probes libpulse via pkg-config
+# directly (see build.rs) to preserve the no-`.pc`-file fallback and the crate's
+# 1.63 MSRV, so `system-deps` is intentionally not pulled in as a build dependency.
+[package.metadata.system-deps.libpulse]
+name = "libpulse"
+version = "5.0"
+
 [package.metadata.docs.rs]
 all-features = false
 no-default-features = true
