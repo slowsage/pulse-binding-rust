@@ -23,19 +23,43 @@ num-derive = "0.4"
 winapi = { version = "0.3", features = ["winsock2"], default-features = false }
 
 [build-dependencies]
-pkg-config = "0.3.23"
+system-deps = "7.0"
 
 [features]
 default = ["pa_v8"]
 
 # PA version compatibility selection
 # See the overall project `COMPATIBILITY.md` file for explanation.
-pa_v15 = ["pa_v14"]
-pa_v14 = ["pa_v13"]
-pa_v13 = ["pa_v12"]
-pa_v12 = ["pa_v8"]
-pa_v8  = ["pa_v6"]
-pa_v6  = []
+pa_v15 = ["pa_v14", "v15"]
+pa_v14 = ["pa_v13", "v14"]
+pa_v13 = ["pa_v12", "v13"]
+pa_v12 = ["pa_v8", "v12"]
+pa_v8  = ["pa_v6", "v8"]
+pa_v6  = ["v6"]
+
+# Internal: each PA version maps to a system-deps version override. system-deps
+# requires override keys to begin with `v`, so these mirror the `pa_v*` features
+# above. Not part of the public API - enable the `pa_v*` features instead.
+v6  = []
+v8  = []
+v12 = []
+v13 = []
+v14 = []
+v15 = []
+
+# Minimum libpulse version, selected by the enabled PA-version feature (the
+# highest active override wins). Consumed by system-deps at build time and
+# exposed via `cargo metadata`, so the system package providing libpulse can be
+# discovered without building.
+[package.metadata.system-deps.libpulse]
+name = "libpulse"
+version = "5.0"
+v6  = { version = "6.0" }
+v8  = { version = "8.0" }
+v12 = { version = "12.0" }
+v13 = { version = "13.0" }
+v14 = { version = "14.0" }
+v15 = { version = "15.0" }
 
 [package.metadata.docs.rs]
 all-features = false
